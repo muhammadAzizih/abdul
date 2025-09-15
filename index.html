@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator TUGAS 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form name="Kalku">
+        <table>
+            <tr>
+                <td> Input Angka 1</td>
+                <td><input type="number" name="angka1" size="30"></td>
+            </tr>
+            <tr>
+                <td>Input Angka 2</td>
+                <td><input type="number" name="angka2" size="30"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <button type="button" onclick="setOperator('+')">+</button>
+                    <button type="button" onclick="setOperator('-')">-</button>
+                    <button type="button" onclick="setOperator('*')">*</button>
+                    <button type="button" onclick="setOperator('/')">/</button>
+                    &nbsp;
+                    <button type="button" onclick="hitung()">=</button>
+                    <button type="reset" onclick="resetHasil()">Reset</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div id="hasil"></div>
+
+    <script>
+        let operator = null;
+
+        function getValues() {
+            let angka1 = parseFloat(document.Kalku.angka1.value) || 0;
+            let angka2 = parseFloat(document.Kalku.angka2.value) || 0;
+            return { angka1, angka2 };
+        }
+
+        function tampilkanHasil(hasil) {
+            document.getElementById("hasil").innerHTML = `
+                <h2>Hasil Perhitungan</h2>
+                <p>Hasil : ${hasil}</p>
+            `;
+        }
+
+        function setOperator(op) {
+            operator = op;
+            document.getElementById("hasil").innerHTML = `<p>Operator dipilih: ${op}</p>`;
+        }
+
+        function hitung() {
+            let { angka1, angka2 } = getValues();
+            let hasil;
+
+            switch (operator) {
+                case '+':
+                    hasil = angka1 + angka2;
+                    break;
+                case '-':
+                    hasil = angka1 - angka2;
+                    break;
+                case '*':
+                    hasil = angka1 * angka2;
+                    break;
+                case '/':
+                    hasil = angka2 === 0 ? "Tidak bisa dibagi dengan 0" : angka1 / angka2;
+                    break;
+                default:
+                    hasil = "Silakan pilih operator terlebih dahulu";
+            }
+
+            tampilkanHasil(hasil);
+        }
+
+        function resetHasil() {
+            operator = null;
+            document.getElementById("hasil").innerHTML = "";
+        }
+    </script>
+</body>
+</html>
